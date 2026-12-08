@@ -53,9 +53,9 @@ if [ "$HAS_DOCKER" = true ] && [ "$HAS_DOCKER_COMPOSE" = true ]; then
         echo "--> Starting Docker Compose services..."
         cd "$BASE_DIR"
         if docker compose version >/dev/null 2>&1; then
-            docker compose up -d
+            docker compose up -d --build
         else
-            docker-compose up -d
+            docker-compose up -d --build
         fi
     fi
 else
